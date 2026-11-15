@@ -126,8 +126,8 @@ Two jobs:
   `/metrics` endpoint survived for the life of the service. A real Prometheus
   then scrapes the endpoint and the job asserts `up{job="cdn"} == 1`.
 
-On `main`, a passing run dispatches `component-pushed` to `LB-Zone/infra`, which
-builds and deploys the image. Images are built by that pipeline, not here.
+Images are built and deployed by `LB-Zone/infra`'s Deploy workflow, which is
+started by hand and builds only commits whose CI passed here.
 
 ## Monitoring Dashboard
 
